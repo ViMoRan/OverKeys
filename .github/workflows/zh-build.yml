@@ -1,0 +1,60 @@
+name: zh-build
+
+on:
+  push:
+    branches: [zh]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Install InnoSetup
+        run: choco install innosetup -y
+        shell: pwsh
+
+      - name: Build (with zh-CN patch)
+        run: .\scripts\ci\build_windows.ps1 -StagingPath "${{ runner.temp }}\inno-staging"
+        shell: pwsh
+
+      - name: Compile installer
+        run: |
+          .\scripts\ci\compile_installer.ps1 `
+            -StagingPath "${{ runner.temp }}\inno-staging" `
+            -OutputPath "${{ runner.temp }}\output" `
+            -Version "zh-0.3.5"
+        shell: pwsh
+
+      - name: Compile portable zip
+        run: |
+          Copy-Item -Path "LICENSE" -Destination "${{ runner.temp }}\inno-staging"
+          .\scripts\ci\compile_zip.ps1 `
+            -StagingPath "${{ runner.temp }}\inno-staging" `
+            -OutputPath "${{ runner.temp }}\output" `
+            -Version "zh-0.3.5"
+        shell: pwsh
+
+      - name: Publish to zh-dist branch
+        run: |
+          New-Item -ItemType Directory -Path zh-dist -Force | Out-Null
+          Copy-Item "${{ runner.temp }}\output\*" zh-dist -Recurse -Force
+          git config user.name "zh-build-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git checkout -B zh-dist
+          git add -f zh-dist
+          git commit -m "zh-dist: build output"
+          git push origin zh-dist --force
+        shell: pwsh
