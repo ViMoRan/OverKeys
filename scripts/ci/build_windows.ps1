@@ -16,6 +16,14 @@ Write-Host "🔨 Building Flutter Windows application..." -ForegroundColor Cyan
 $projectRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
 Set-Location $projectRoot
 
+# Apply zh-CN translations from zh/wordlist.tsv (see zh/ folder)
+$zhPatch = Join-Path $projectRoot "zh\apply_zh.ps1"
+if (Test-Path -LiteralPath $zhPatch) {
+    Write-Host "Applying zh-CN translations..." -ForegroundColor Cyan
+    & powershell -NoProfile -ExecutionPolicy Bypass -File $zhPatch
+    if ($LASTEXITCODE -ne 0) { Write-Host "zh-CN patch failed" -ForegroundColor Red; exit 1 }
+}
+
 # Determine Flutter command
 $flutterCmd = if ($UseFvm) { "fvm flutter" } else { "flutter" }
 
