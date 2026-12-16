@@ -1,0 +1,133 @@
+# OverKeys 汉化词表：左列=原界面英文，右列=中文，两者之间用一个 Tab 分隔
+# 以 # 开头的行为注释
+Preferences	首选项
+General	常规
+Keyboard	键盘
+Text	文字
+Markers	标记
+Colors	颜色
+Animations	动画
+Hotkeys	快捷键
+Learn	学习
+Advanced	高级
+About	关于
+Reset Position	重置位置
+Reload Config	重新加载配置
+Exit	退出
+Logs copied to clipboard	日志已复制到剪贴板
+Debug Logs	调试日志
+Auto-scroll to bottom	自动滚动到底部
+Copy logs to clipboard	复制日志到剪贴板
+Clear logs	清空日志
+No logs to display	暂无日志
+Press the key combination you want to use as a shortcut.	按下你想用作快捷键的组合键。
+Note: You cannot set a keybind that is already in use by another shortcut.	注意：不能设置已被其他快捷键占用的组合。
+Cancel	取消
+OK	确定
+Select color	选择颜色
+Change	更改
+View on GitHub	在 GitHub 上查看
+Turn on advanced settings	开启高级设置
+Use user layouts	使用用户布局
+Use defaultUserLayout defined in the config file (as the base layer). Enables OverKeys to listen and switch between different layers. Make sure that the layouts/layers are saved in the config file.	使用配置文件中定义的 defaultUserLayout（作为基础层）。启用后 OverKeys 会监听并在不同层之间切换，请确保布局/层已保存到配置文件中。
+Show alternative layout	显示备用布局
+Show alternative layout alongside primary layout. Make sure that the layout is saved in the config file.	在主布局旁显示备用布局，请确保该布局已保存到配置文件中。
+Use custom font	使用自定义字体
+Use a custom font defined in the config file. Make sure that the font is installed on your system.	使用配置文件中定义的自定义字体，请确保该字体已安装在系统中。
+Use 6 column layout	使用 6 列布局
+Use 6 column layout instead of 5 column split matrix layout. Make sure that a compatible layout is saved in the config file.	用 6 列布局替代 5 列分体矩阵布局，请确保配置文件中保存了兼容的布局。
+Connect to Kanata	连接 Kanata
+Listen to layer changes and see the active layer. Make sure that Kanata and OverKeys are using the same port.	监听层变化并显示当前活动层，请确保 Kanata 与 OverKeys 使用同一端口。
+Keyboard follows mouse	键盘跟随鼠标
+EXPERIMENTAL: Keyboard will follow your mouse cursor across monitors. Note: This will override manual position adjustments. Also causes focus issues	实验性：键盘会跟随鼠标在多个显示器间移动。注意：会覆盖手动的位置调整，也可能引起焦点问题
+Hide on default layer	在默认层隐藏
+Automatically hide OverKeys when on the default/base layer. Only show when switching to other layers.	处于默认/基础层时自动隐藏 OverKeys，仅在切换到其他层时显示。
+Open config file	打开配置文件
+Turn related advanced setting off then on again to apply changes.	把相关高级设置关掉再打开即可生效。
+Open	打开
+Enable animations	启用动画
+Animation style	动画样式
+Animation duration (ms)	动画时长（毫秒）
+Animation scale	动画幅度
+Key (pressed)	按键（按下）
+Marker (pressed)	标记（按下）
+Text (pressed)	文字（按下）
+Border (pressed)	边框（按下）
+Key (not pressed)	按键（未按下）
+Marker (not pressed)	标记（未按下）
+Text (not pressed)	文字（未按下）
+Border (not pressed)	边框（未按下）
+Open on system startup	开机自动启动
+Auto-hide keyboard	自动隐藏键盘
+Enable Reactive Shift	启用 Shift 联动
+Updates the displayed keys to their Shift+Key symbols when Shift is pressed	按下 Shift 时，显示的键位切换为 Shift+按键 的符号
+Start hidden	启动时隐藏
+Auto-hide duration (seconds)	自动隐藏延迟（秒）
+Opacity	不透明度
+Layout	布局
+Tip: Press ESC key to close the preferences window	提示：按 ESC 键可关闭首选项窗口
+Enable hotkeys	启用快捷键
+Toggle Visibility	切换显示/隐藏
+Force show or hide the overlay with a keyboard shortcut even if it's set to auto-hide	即使设为自动隐藏，也可用快捷键强制显示或隐藏浮层
+Toggle Auto Hide	切换自动隐藏
+Enable or disable auto-hide feature	开启或关闭自动隐藏功能
+Toggle Move	切换移动
+Enable or disable keyboard dragging	开启或关闭键盘拖动
+Toggle Top Row	切换顶排
+Show or hide the top number row	显示或隐藏顶部数字行
+Open Preferences	打开首选项
+Show/focus the preferences window	显示并聚焦首选项窗口
+Increase Opacity	提高不透明度
+Increase opacity by 5%	不透明度增加 5%
+Decrease Opacity	降低不透明度
+Decrease opacity by 5%	不透明度减少 5%
+Keymap style	键位图样式
+Show top row	显示顶排
+Show grave key	显示 〜 键
+Recommended to toggle when keyboard is visible or auto-hide is off. Toggling while hidden may cause rendering errors.	建议在键盘可见或已关闭自动隐藏时切换，隐藏状态下切换可能出现渲染错误。
+Split width	分体宽度
+Last row split width	末行分体宽度
+Key size	按键尺寸
+Key border radius	按键圆角
+Key border thickness	按键边框粗细
+Key padding	按键内边距
+Space width	空格键宽度
+Key shadow blur radius	按键阴影模糊半径
+Key shadow offset X	按键阴影偏移 X
+Key shadow offset Y	按键阴影偏移 Y
+Enable Learning Mode	启用学习模式
+Color keys based on finger positions to help learn touch typing. Only changes the color of keys when not pressed	按手指分工给按键上色，帮助练习盲打。仅在未按下时改变按键颜色
+Pinky Finger (Left)	小指（左）
+Ring Finger (Left)	无名指（左）
+Middle Finger (Left)	中指（左）
+Index Finger (Left)	食指（左）
+Pinky Finger (Right)	小指（右）
+Ring Finger (Right)	无名指（右）
+Middle Finger (Right)	中指（右）
+Index Finger (Right)	食指（右）
+Reset color configuration	重置配色
+Restore all finger colors to their default values	把所有手指颜色恢复为默认值
+Reset	重置
+NOTE: The colors for key/s in the last row (Thumb keys) are customizable through the "Key(not pressed)" color under the Colors tab.	注意：最后一行（拇指键）的颜色，请在“颜色”选项卡的“按键（未按下）”里自定义。
+Marker offset	标记偏移
+Marker width	标记宽度
+Marker height	标记高度
+Marker border radius	标记圆角
+Font style	字体
+Make sure that the font is installed in your system. Falls back to DM Mono.	请确保该字体已安装在系统中，否则回退为 DM Mono。
+Font weight	字重
+Key font size	按键字号
+Long key font size	长键字号
+Top label font size	顶排标签字号
+Space font size	空格键字号
+Auto-hide Enabled	已启用自动隐藏
+Auto-hide Disabled	已关闭自动隐藏
+Top row shown	已显示顶排
+Top row hidden	已隐藏顶排
+Move enabled	已启用移动
+Move disabled	已关闭移动
+Position reset	位置已重置
+Config Reloaded	配置已重新加载
+Opening Preferences	正在打开首选项
+Keyboard Shown	键盘已显示
+Keyboard Hidden	键盘已隐藏
