@@ -30,6 +30,12 @@ jobs:
         run: .\zh\test_auto_prefs.ps1
         shell: pwsh
 
+      - name: Relax build_runner (dev-only dep, unused in release build)
+        run: |
+          $c = Get-Content pubspec.yaml -Raw
+          $c = $c -replace 'build_runner: \^2\.16\.0', 'build_runner: ^2.15.1'
+          Set-Content pubspec.yaml -Value $c -Encoding utf8 -NoNewline
+        shell: pwsh
       - name: Build (with zh-CN patch)
         run: |
           $log = @()
