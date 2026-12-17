@@ -1,5 +1,5 @@
 # OverKeys 汉化词表：左列=原界面英文，右列=中文，两者之间用一个 Tab 分隔
-# 以 # 开头的行为注释
+# 以 # 开头的行为注释；改完直接重跑 一键汉化.cmd
 Preferences	首选项
 General	常规
 Keyboard	键盘
@@ -62,7 +62,7 @@ Auto-hide keyboard	自动隐藏键盘
 Enable Reactive Shift	启用 Shift 联动
 Updates the displayed keys to their Shift+Key symbols when Shift is pressed	按下 Shift 时，显示的键位切换为 Shift+按键 的符号
 Start hidden	启动时隐藏
-Auto-hide duration (seconds)	自动隐藏延迟（秒）
+Auto-hide duration (seconds)	自动隐藏延时（秒）
 Opacity	不透明度
 Layout	布局
 Tip: Press ESC key to close the preferences window	提示：按 ESC 键可关闭首选项窗口
@@ -131,3 +131,6 @@ Config Reloaded	配置已重新加载
 Opening Preferences	正在打开首选项
 Keyboard Shown	键盘已显示
 Keyboard Hidden	键盘已隐藏
+Move	移动
+Auto Hide	自动隐藏
+Hide/Show	显示/隐藏

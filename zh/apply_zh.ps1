@@ -23,11 +23,14 @@ foreach ($f in $files) {
 }
 
 $total = 0
+$prefixTotal = 0
 $miss = @()
 foreach ($r in $rows) {
     $old = $r[0]
     $new = $r[1]
     $hit = 0
+
+    # 1) 整串字面量：'Text' / "Text"
     $variants = @($old)
     if ($old.Contains("'")) { $variants += $old.Replace("'", "\'") }
     foreach ($v in $variants) {
@@ -43,15 +46,33 @@ foreach ($r in $rows) {
             }
         }
     }
+
+    # 2) 带插值或转义的字符串前缀：'Move\t$hotkeyLabel' 这类
+    foreach ($v in $variants) {
+        foreach ($q in @("'", '"')) {
+            $pat = [regex]::Escape($q + $v) + '(?=[\\\$])'
+            $replacement = $q + $new
+            foreach ($k in @($texts.Keys)) {
+                $n = ([regex]::Matches($texts[$k], $pat)).Count
+                if ($n -gt 0) {
+                    $evaluator = [System.Text.RegularExpressions.MatchEvaluator] { param($m) $replacement }
+                    $texts[$k] = [regex]::Replace($texts[$k], $pat, $evaluator)
+                    $hit += $n
+                    $prefixTotal += $n
+                }
+            }
+        }
+    }
+
     if ($hit -eq 0) { $miss += $old } else { $total += $hit }
 }
 
 $utf8 = New-Object Text.UTF8Encoding($false)
 foreach ($k in $texts.Keys) { [IO.File]::WriteAllText($k, $texts[$k], $utf8) }
 
-Write-Host "zh-CN patch: $($rows.Count) entries, $total replacements applied"
+Write-Host "zh-CN patch: $($rows.Count) entries, $total replacements applied ($prefixTotal of them prefixed/interpolated literals)"
 if ($miss.Count -gt 0) {
-    Write-Host "zh-CN patch: $($miss.Count) entries not found in source"
+    Write-Host "zh-CN patch: $($miss.Count) entries not found in source (wording changed upstream?)"
     foreach ($m in $miss) { Write-Host "  - $m" }
 }
 if ($total -eq 0) {
