@@ -36,6 +36,7 @@ jobs:
 
       - name: Compile portable zip
         run: |
+          New-Item -ItemType Directory -Path "${{ runner.temp }}\output" -Force | Out-Null
           Copy-Item -Path "LICENSE" -Destination "${{ runner.temp }}\inno-staging"
           .\scripts\ci\compile_zip.ps1 `
             -StagingPath "${{ runner.temp }}\inno-staging" `
